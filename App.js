@@ -5,14 +5,17 @@ import DynamicStack from "./navigation/dynamicStack";
 import { NavigationContainer } from "@react-navigation/native";
 import DynamicToptabs from "./navigation/dynamicToptabs";
 import DynamicDrawer from "./navigation/dynamicDrawer";
+import UsersContextProvider from "./contexts/usersContextProvider";
 
 export default function App() {
   return (
     //  <StaticStack></StaticStack>
-    <NavigationContainer>
-      <DynamicStack></DynamicStack>
-      {/* <DynamicToptabs></DynamicToptabs> */}
-      {/* <DynamicDrawer></DynamicDrawer> */}
-    </NavigationContainer>
+    <UsersContextProvider>
+      <NavigationContainer>
+        <DynamicStack></DynamicStack>
+        {/* <DynamicToptabs></DynamicToptabs> */}
+        {/* <DynamicDrawer></DynamicDrawer> */}
+      </NavigationContainer>
+    </UsersContextProvider>
   );
 }
